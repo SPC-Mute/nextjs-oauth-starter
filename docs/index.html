@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Next.js OAuth Starter — Auth template with Google & GitHub</title>
+  <meta name="description" content="Production-ready authentication starter for Next.js with Google and GitHub OAuth, secure sessions, route protection, and a beautiful dark UI." />
+  <meta property="og:title" content="Next.js OAuth Starter" />
+  <meta property="og:description" content="Drop-in auth template: Google + GitHub OAuth, NextAuth v5, TypeScript, Tailwind CSS." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <span class="nav-logo-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/>
+          </svg>
+        </span>
+        <span>OAuth Starter</span>
+      </a>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#setup">Setup</a>
+        <a href="#structure">Structure</a>
+        <a href="#routes">Routes</a>
+        <a href="https://github.com" class="nav-github" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/>
+          </svg>
+          GitHub
+        </a>
+      </div>
+      <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="nav-mobile" id="nav-mobile">
+      <a href="#features">Features</a>
+      <a href="#setup">Setup</a>
+      <a href="#structure">Structure</a>
+      <a href="#routes">Routes</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-bg">
+      <div class="hero-orb hero-orb-1"></div>
+      <div class="hero-orb hero-orb-2"></div>
+      <div class="hero-grid"></div>
+    </div>
+    <div class="container">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        Next.js 16 · Auth.js v5 · TypeScript
+      </div>
+      <h1 class="hero-title">
+        Ship auth in<br/>
+        <span class="gradient-text">minutes, not days</span>
+      </h1>
+      <p class="hero-sub">
+        A production-ready authentication template with Google &amp; GitHub OAuth,
+        secure HttpOnly cookie sessions, middleware-protected routes, and a dark UI
+        ready to drop into your project.
+      </p>
+      <div class="hero-actions">
+        <a href="#setup" class="btn btn-primary">Get Started →</a>
+        <a href="https://github.com" class="btn btn-ghost" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/>
+          </svg>
+          View on GitHub
+        </a>
+      </div>
+      <div class="hero-terminal">
+        <div class="terminal-bar">
+          <span class="dot dot-red"></span>
+          <span class="dot dot-yellow"></span>
+          <span class="dot dot-green"></span>
+          <span class="terminal-title">terminal</span>
+        </div>
+        <pre class="terminal-code"><code><span class="t-dim">$</span> git clone https://github.com/your-user/nextjs-oauth-starter
+<span class="t-dim">$</span> cd nextjs-oauth-starter
+<span class="t-dim">$</span> npm install
+<span class="t-dim">$</span> <span class="t-green">npx auth secret</span>   <span class="t-comment"># generate AUTH_SECRET</span>
+<span class="t-dim">$</span> npm run dev
+<span class="t-green">✓</span> Ready on <span class="t-blue">http://localhost:3000</span></code></pre>
+      </div>
+    </div>
+  </header>
+
+  <!-- TECH STACK BADGES -->
+  <section class="stack-bar">
+    <div class="container">
+      <p class="stack-label">Built with</p>
+      <div class="stack-items">
+        <span class="stack-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M11.572 0c-.176 0-.31.001-.358.007a19.76 19.76 0 01-.364.033C7.443.346 4.25 2.185 2.228 5.012a11.875 11.875 0 00-2.119 5.243c-.096.659-.108.854-.108 1.747s.012 1.089.108 1.748c.652 4.506 3.86 8.292 8.209 9.695.779.25 1.6.422 2.534.525.363.04 1.935.04 2.299 0 1.611-.178 2.977-.577 4.323-1.264.207-.106.247-.134.219-.158-.02-.013-.9-1.193-1.955-2.62l-1.919-2.592-2.404-3.558a338.739 338.739 0 00-2.422-3.556c-.009-.002-.018 1.579-.023 3.51-.007 3.38-.01 3.515-.052 3.595a.426.426 0 01-.206.214c-.075.037-.14.044-.495.044H7.81l-.108-.068a.438.438 0 01-.157-.171l-.05-.106.006-4.703.007-4.705.072-.092a.645.645 0 01.174-.143c.096-.047.134-.051.54-.051.478 0 .558.018.682.154.035.038 1.337 1.999 2.895 4.361a10760.433 10760.433 0 004.735 7.17l1.9 2.879.096-.063a12.317 12.317 0 002.466-2.163 11.944 11.944 0 002.824-6.134c.096-.66.108-.854.108-1.748 0-.893-.012-1.088-.108-1.747-.652-4.506-3.859-8.292-8.208-9.695a12.597 12.597 0 00-2.499-.523A33.119 33.119 0 0011.573 0zm4.069 7.217c.347 0 .408.005.486.047a.473.473 0 01.237.277c.018.06.023 1.365.018 4.304l-.006 4.218-.744-1.14-.746-1.14v-3.066c0-1.982.01-3.097.023-3.15a.478.478 0 01.233-.296c.096-.05.13-.054.5-.054z"/></svg>
+          Next.js 16
+        </span>
+        <span class="stack-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#3178C6"><path d="M0 12v12h24V0H0zm19.341-.956c.61.152 1.074.423 1.501.865.221.236.549.666.575.77.008.03-1.036.73-1.668 1.123-.023.015-.115-.084-.217-.236-.31-.45-.633-.644-1.128-.678-.728-.05-1.196.331-1.192.96a.88.88 0 00.102.45c.16.331.458.53 1.39.933 1.719.74 2.454 1.227 2.911 1.92.51.773.625 2.008.278 2.926-.38.998-1.325 1.676-2.655 1.9-.411.073-1.386.062-1.828-.018-.964-.172-1.878-.648-2.442-1.273-.221-.243-.652-.88-.625-.925.011-.016.11-.077.22-.141.108-.061.511-.294.892-.515l.69-.4.145.214c.202.308.643.731.91.872.766.404 1.817.347 2.335-.118a.883.883 0 00.313-.72c0-.278-.035-.4-.18-.61-.186-.266-.567-.49-1.649-.96-1.238-.533-1.771-.864-2.259-1.39a3.165 3.165 0 01-.659-1.2c-.091-.339-.114-1.189-.042-1.531.255-1.197 1.158-2.03 2.461-2.278.423-.08 1.406-.05 1.821.053zm-5.634 1.002l.008.983H10.59v8.876H8.38v-8.876H5.258v-.964c0-.534.011-.98.026-.99.012-.016 1.913-.024 4.217-.02l4.195.012z"/></svg>
+          TypeScript
+        </span>
+        <span class="stack-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+          Auth.js v5
+        </span>
+        <span class="stack-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#06B6D4"><path d="M12.001 4.8c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624C13.666 10.618 15.027 12 18.001 12c3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C16.337 6.182 14.976 4.8 12.001 4.8zm-6 7.2c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624 1.177 1.194 2.538 2.576 5.512 2.576 3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C10.337 13.382 8.976 12 6.001 12z"/></svg>
+          Tailwind CSS
+        </span>
+        <span class="stack-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#61DAFB"><circle cx="12" cy="12" r="2.139"/><path d="M12 6.409c3.337 0 6.455.799 8.813 2.147C23.242 9.944 24.5 11.72 24.5 12s-1.258 2.056-3.687 3.444C18.455 16.792 15.337 17.591 12 17.591s-6.455-.799-8.813-2.147C.758 14.056-.5 12.28-.5 12s1.258-2.056 3.687-3.444C5.545 7.208 8.663 6.409 12 6.409zm0-1.409c-3.592 0-6.958.87-9.534 2.35C-.124 8.832-1.5 10.364-1.5 12s1.376 3.168 3.966 4.65C5.042 18.13 8.408 19 12 19s6.958-.87 9.534-2.35C24.124 15.168 25.5 13.636 25.5 12s-1.376-3.168-3.966-4.65C19.042 5.87 15.592 5 12 5z"/></svg>
+          React 19
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-eyebrow">What's included</p>
+        <h2 class="section-title">Everything you need to ship auth</h2>
+        <p class="section-sub">No boilerplate. No decisions to make. Clone, configure two OAuth apps, and you're done.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon feature-icon-blue">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <h3>Secure Sessions</h3>
+          <p>JWT tokens stored in signed, HttpOnly cookies. Zero client-side token exposure. Handled entirely by Auth.js.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon feature-icon-purple">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/>
+            </svg>
+          </div>
+          <h3>Route Protection</h3>
+          <p>Middleware intercepts unauthenticated requests to <code>/dashboard</code> and <code>/profile</code> before they ever reach your page.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon feature-icon-green">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
+            </svg>
+          </div>
+          <h3>OAuth Providers</h3>
+          <p>Google and GitHub pre-configured. Add more providers (Discord, Twitter, LinkedIn…) with a single import.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon feature-icon-orange">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>
+            </svg>
+          </div>
+          <h3>Server Components</h3>
+          <p>Auth happens in React Server Components. No <code>useSession</code> hooks, no client bundle overhead.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon feature-icon-cyan">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/>
+            </svg>
+          </div>
+          <h3>TypeScript Types</h3>
+          <p>Session type augmented to include <code>user.id</code>. Full IntelliSense for auth objects across the codebase.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon feature-icon-pink">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/>
+            </svg>
+          </div>
+          <h3>Production Ready</h3>
+          <p>Callback URLs, CSRF protection, and <code>AUTH_URL</code> guidance included for deploying to Vercel, Fly, or any platform.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SETUP -->
+  <section class="section section-dark" id="setup">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-eyebrow">Quick start</p>
+        <h2 class="section-title">Up and running in 5 steps</h2>
+      </div>
+      <div class="steps">
+
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h3>Clone &amp; install</h3>
+            <div class="code-block">
+              <button class="copy-btn" data-target="code-1">Copy</button>
+              <pre id="code-1"><code>git clone https://github.com/your-user/nextjs-oauth-starter
+cd nextjs-oauth-starter
+npm install</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h3>Generate AUTH_SECRET</h3>
+            <div class="code-block">
+              <button class="copy-btn" data-target="code-2">Copy</button>
+              <pre id="code-2"><code>npx auth secret</code></pre>
+            </div>
+            <p class="step-note">Paste the output into <code>.env.local</code> as <code>AUTH_SECRET</code>.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h3>Create GitHub OAuth App</h3>
+            <p class="step-note">Go to <strong>github.com/settings/developers</strong> → New OAuth App. Set the callback URL:</p>
+            <div class="code-block">
+              <button class="copy-btn" data-target="code-3">Copy</button>
+              <pre id="code-3"><code>http://localhost:3000/api/auth/callback/github</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <h3>Create Google OAuth Credentials</h3>
+            <p class="step-note">Go to <strong>console.cloud.google.com → APIs &amp; Services → Credentials</strong>. Add redirect URI:</p>
+            <div class="code-block">
+              <button class="copy-btn" data-target="code-4">Copy</button>
+              <pre id="code-4"><code>http://localhost:3000/api/auth/callback/google</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">5</div>
+          <div class="step-body">
+            <h3>Configure .env.local &amp; run</h3>
+            <div class="code-block">
+              <button class="copy-btn" data-target="code-5">Copy</button>
+              <pre id="code-5"><code>AUTH_SECRET=&lt;generated above&gt;
+
+GITHUB_CLIENT_ID=&lt;from GitHub&gt;
+GITHUB_CLIENT_SECRET=&lt;from GitHub&gt;
+
+GOOGLE_CLIENT_ID=&lt;from Google&gt;
+GOOGLE_CLIENT_SECRET=&lt;from Google&gt;</code></pre>
+            </div>
+            <div class="code-block" style="margin-top:12px">
+              <button class="copy-btn" data-target="code-6">Copy</button>
+              <pre id="code-6"><code>npm run dev</code></pre>
+            </div>
+            <p class="step-note">Open <a href="http://localhost:3000" target="_blank">http://localhost:3000</a></p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ROUTES TABLE -->
+  <section class="section" id="routes">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-eyebrow">Routes</p>
+        <h2 class="section-title">Pages &amp; API endpoints</h2>
+      </div>
+      <div class="table-wrap">
+        <table class="routes-table">
+          <thead>
+            <tr>
+              <th>Route</th>
+              <th>Access</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>/</code></td>
+              <td><span class="badge badge-green">Public</span></td>
+              <td>Landing page — shows "Get Started" or "Go to Dashboard" based on session</td>
+            </tr>
+            <tr>
+              <td><code>/login</code></td>
+              <td><span class="badge badge-green">Public</span></td>
+              <td>Sign-in page with GitHub and Google OAuth buttons</td>
+            </tr>
+            <tr>
+              <td><code>/dashboard</code></td>
+              <td><span class="badge badge-red">Protected</span></td>
+              <td>User dashboard with avatar, name, email, and session details</td>
+            </tr>
+            <tr>
+              <td><code>/profile</code></td>
+              <td><span class="badge badge-red">Protected</span></td>
+              <td>Profile page — add your own content here</td>
+            </tr>
+            <tr>
+              <td><code>/api/auth/[...nextauth]</code></td>
+              <td><span class="badge badge-gray">Internal</span></td>
+              <td>Auth.js GET/POST handler — do not call directly</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- FILE STRUCTURE -->
+  <section class="section section-dark" id="structure">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-eyebrow">Project layout</p>
+        <h2 class="section-title">File structure</h2>
+      </div>
+      <div class="tree-wrap">
+        <div class="code-block tree-block">
+          <pre><code><span class="t-blue">nextjs-oauth-starter/</span>
+├── <span class="t-blue">src/</span>
+│   ├── <span class="t-green">auth.ts</span>                    <span class="t-comment"># NextAuth config (providers + callbacks)</span>
+│   ├── <span class="t-green">proxy.ts</span>                   <span class="t-comment"># Route protection middleware</span>
+│   ├── <span class="t-blue">types/</span>
+│   │   └── <span class="t-green">next-auth.d.ts</span>         <span class="t-comment"># Session type augmentation</span>
+│   ├── <span class="t-blue">components/</span>
+│   │   └── <span class="t-green">UserCard.tsx</span>           <span class="t-comment"># Reusable user info card</span>
+│   └── <span class="t-blue">app/</span>
+│       ├── <span class="t-green">page.tsx</span>               <span class="t-comment"># Landing page /</span>
+│       ├── <span class="t-blue">login/</span>
+│       │   ├── <span class="t-green">page.tsx</span>           <span class="t-comment"># Sign-in page /login</span>
+│       │   └── <span class="t-green">actions.ts</span>         <span class="t-comment"># Server actions: signIn / signOut</span>
+│       ├── <span class="t-blue">dashboard/</span>
+│       │   └── <span class="t-green">page.tsx</span>           <span class="t-comment"># Protected dashboard /dashboard</span>
+│       └── <span class="t-blue">api/auth/[...nextauth]/</span>
+│           └── <span class="t-green">route.ts</span>           <span class="t-comment"># Auth.js route handler</span>
+├── <span class="t-yellow">.env.local</span>                     <span class="t-comment"># Your credentials (git-ignored)</span>
+├── <span class="t-yellow">.env.example</span>                   <span class="t-comment"># Template to commit</span>
+└── <span class="t-yellow">README.md</span></code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AUTH FLOW DIAGRAM -->
+  <section class="section" id="flow">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-eyebrow">How it works</p>
+        <h2 class="section-title">OAuth flow</h2>
+        <p class="section-sub">From clicking "Sign in with GitHub" to landing on the dashboard.</p>
+      </div>
+      <div class="flow-diagram">
+        <div class="flow-step">
+          <div class="flow-icon">🌐</div>
+          <div class="flow-label">User visits<br/><code>/login</code></div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <div class="flow-icon">🔗</div>
+          <div class="flow-label">Clicks OAuth<br/>button</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <div class="flow-icon">🔐</div>
+          <div class="flow-label">Provider<br/>authenticates</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <div class="flow-icon">🍪</div>
+          <div class="flow-label">JWT set in<br/>HttpOnly cookie</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step flow-step-highlight">
+          <div class="flow-icon">✅</div>
+          <div class="flow-label">Redirected to<br/><code>/dashboard</code></div>
+        </div>
+      </div>
+      <div class="flow-middleware">
+        <div class="middleware-label">
+          <span class="middleware-icon">🛡️</span>
+          <strong>Middleware</strong> — any request to <code>/dashboard</code> or <code>/profile</code> without a valid session cookie is redirected to <code>/login</code> before the page renders.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTION -->
+  <section class="section section-dark">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-eyebrow">Deploy</p>
+        <h2 class="section-title">Going to production</h2>
+      </div>
+      <div class="prod-grid">
+        <div class="prod-card">
+          <h3>Update callback URLs</h3>
+          <p>In your GitHub OAuth App and Google Console, replace <code>localhost:3000</code> with your real domain:</p>
+          <div class="code-block" style="margin-top:12px">
+            <pre><code>https://yourdomain.com/api/auth/callback/github
+https://yourdomain.com/api/auth/callback/google</code></pre>
+          </div>
+        </div>
+        <div class="prod-card">
+          <h3>Set AUTH_URL</h3>
+          <p>Add this env var in your production environment so Auth.js generates the correct redirect URLs:</p>
+          <div class="code-block" style="margin-top:12px">
+            <pre><code>AUTH_URL=https://yourdomain.com</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="cta-bg">
+      <div class="hero-orb hero-orb-1" style="opacity:0.4"></div>
+      <div class="hero-orb hero-orb-2" style="opacity:0.3"></div>
+    </div>
+    <div class="container cta-inner">
+      <h2 class="cta-title">Ready to ship?</h2>
+      <p class="cta-sub">Clone the repo, fill in four env vars, and your users can sign in with Google or GitHub in minutes.</p>
+      <div class="hero-actions">
+        <a href="https://github.com" class="btn btn-primary" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/>
+          </svg>
+          Clone on GitHub
+        </a>
+        <a href="#setup" class="btn btn-ghost">Setup Guide</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span class="footer-logo">Next.js OAuth Starter</span>
+      <span class="footer-copy">MIT License · Built with Next.js &amp; Auth.js</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
